@@ -28,6 +28,6 @@ test ("Remove product from cart", async({page})=>
     await page.locator('.shopping_cart_badge').click();
     await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
     await page.getByRole('button',{name: 'Remove'}).click();
-    await expect(page.locator('.shopping_cart_badge')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Cart, empty' })).toBeVisible();
 
 });
