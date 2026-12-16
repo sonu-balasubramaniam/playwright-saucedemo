@@ -1,4 +1,4 @@
-class LoginPage {
+export class LoginPage {
 
 constructor(page) {  
     
@@ -14,5 +14,3 @@ async login(userName, passWord) {
   await this.loginButton.click();
 }
 }
-
-module.exports = { LoginPage };
