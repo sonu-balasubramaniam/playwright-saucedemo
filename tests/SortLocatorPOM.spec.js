@@ -1,12 +1,11 @@
-const { test, expect } = require('@playwright/test');
-const { SortPage } = require('../pageobjects/SortPage');
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pageobjects/LoginPage';
+import { SortPage } from '../pageobjects/SortPage';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
-    await page.locator('#user-name').fill('standard_user');
-    await page.locator('#password').fill('secret_sauce');
-    await page.locator('#login-button').click();
-    await expect(page).toHaveURL(/inventory\.html/);
+    const loginPage = new LoginPage(page);
+    await loginPage.login('standard_user', 'secret_sauce');
+    await expect(page).toHaveURL(/inventory/);
 });
 
 test('Sort products by price low to high', async ({ page }) => {
