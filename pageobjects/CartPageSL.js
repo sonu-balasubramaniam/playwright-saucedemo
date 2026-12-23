@@ -1,0 +1,41 @@
+import { expect } from '@playwright/test';
+
+export class CartPageSL {
+    constructor(page) {
+        this.page = page;
+        this.backToProducts = page.getByRole('button', { name: 'Back to products' });
+        this.addToCartButton = page.getByRole('button',{name: 'Add to cart'});
+        this.cartBadge = page.locator('.shopping_cart_badge');
+        this.cartItemName = page.locator('.cart_item .inventory_item_name');
+        this.removeBackpackButton = page.locator('#remove-sauce-labs-backpack');
+    }
+
+    async openProduct(name) {
+        await this.page.getByText(name).click();
+        await expect(this.backToProducts).toBeVisible();
+    }
+
+    async addToCart() {
+        await this.addToCartButton.click();
+    }
+
+    async verifyCartCount(count) {
+        await expect(this.cartBadge).toHaveText(count);
+    }
+
+     async openCart() {
+        await this.cartBadge.click();
+    }
+
+    async verifyCartItem(name) {
+        await expect(this.cartItemName).toHaveText(name);
+    }
+
+    async removeBackpack() {
+        await this.removeBackpackButton.click();
+    }
+
+    async verifyCartEmpty() {
+        await expect(this.cartBadge).toBeHidden();
+    }
+}
